@@ -1,6 +1,20 @@
+const HEADERS = {
+  "Content-Type": "application/json; charset=utf-8",
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "Content-Type",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+};
+
 exports.handler = async (event) => {
+  if (event.httpMethod === "OPTIONS") {
+    return { statusCode: 204, headers: HEADERS, body: "" };
+  }
   if (event.httpMethod !== "POST") {
-    return { statusCode: 405, body: JSON.stringify({ respuesta: "Método no permitido" }) };
+    return {
+      statusCode: 405,
+      headers: HEADERS,
+      body: JSON.stringify({ respuesta: "Método no permitido" }),
+    };
   }
   try {
     const body = JSON.parse(event.body || "{}");
@@ -25,13 +39,13 @@ exports.handler = async (event) => {
       "Error: " + (d.error?.message || "Sin respuesta");
     return {
       statusCode: 200,
-      headers: { "Content-Type": "application/json; charset=utf-8" },
+      headers: HEADERS,
       body: JSON.stringify({ respuesta: t }),
     };
   } catch (e) {
     return {
       statusCode: 500,
-      headers: { "Content-Type": "application/json; charset=utf-8" },
+      headers: HEADERS,
       body: JSON.stringify({ respuesta: "Fallo: " + e.message }),
     };
   }
