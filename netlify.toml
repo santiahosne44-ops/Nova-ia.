@@ -1,0 +1,9 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/preguntar"
+  to = "/.netlify/functions/preguntar"
+  status = 200
+  
