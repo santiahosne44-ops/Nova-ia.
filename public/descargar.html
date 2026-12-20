@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000">
+  <title>Descargar Nova🐐 APK</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #000000;
+      color: #ffffff;
+      font-family: sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 18px;
+    }
+    .tarjeta {
+      width: 100%;
+      max-width: 420px;
+      background: #111111;
+      border: 1px solid #b91c1c;
+      border-radius: 18px;
+      padding: 22px;
+      text-align: center;
+      box-shadow: 0 0 32px rgba(220, 38, 38, 0.25);
+    }
+    .portada {
+      width: 112px;
+      height: 112px;
+      object-fit: cover;
+      border-radius: 24px;
+      border: 2px solid #dc2626;
+      background: #000000;
+      margin-bottom: 12px;
+    }
+    h1 { margin: 0; font-size: 26px; }
+    .version { margin: 6px 0 14px; font-size: 13px; color: #fca5a5; }
+    .desc { margin: 0 0 18px; font-size: 14px; line-height: 1.5; color: #e4e4e7; }
+    .btn-descarga {
+      display: block;
+      width: 100%;
+      padding: 15px 18px;
+      background: #dc2626;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 16px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+    .btn-web {
+      display: block;
+      width: 100%;
+      padding: 12px 16px;
+      background: #27272a;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 14px;
+      border: 1px solid #52525b;
+      border-radius: 12px;
+    }
+    .lista {
+      text-align: left;
+      background: #b91c1c;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 18px 0 14px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .pasos {
+      text-align: left;
+      font-size: 12px;
+      color: #d4d4d8;
+      line-height: 1.5;
+      margin: 0;
+      padding-left: 18px;
+    }
+    #aviso {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #fca5a5;
+      min-height: 16px;
+    }
+  </style>
+</head>
+<body>
+  <main class="tarjeta">
+    <img class="portada" src="/portada.png" alt="Nova🐐" onerror="this.style.display='none'">
+    <h1>Nova🐐</h1>
+    <p class="version">Android APK · Versión 1.0</p>
+    <p class="desc">Asistente con inteligencia artificial en fondo negro y rojo: responde en tu idioma, recuerda la charla, lee fotos y habla en voz alta.</p>
+
+    <a class="btn-descarga" id="btnApk" href="/nova.apk" download="Nova.apk">
+      ⬇ Descargar APK de Nova🐐
+    </a>
+    <a class="btn-web" id="btnWeb" href="/">
+      Abrir versión web
+    </a>
+
+    <div id="aviso"></div>
+
+    <div class="lista">
+      • Memoria de conversación y botón para reiniciar<br>
+      • Adaptación automática al idioma del usuario<br>
+      • Envío de fotos (📷), dictado (🎤) y lectura en voz alta (🔊)
+    </div>
+
+    <ol class="pasos">
+      <li>Toca <strong>Descargar APK de Nova🐐</strong>.</li>
+      <li>Abre el archivo <strong>Nova.apk</strong> desde tus Descargas.</li>
+      <li>Si Android lo pide, permite instalar apps de esa fuente y toca <strong>Instalar</strong>.</li>
+    </ol>
+  </main>
+
+  <script>
+    const URL_APK = "/nova.apk";
+    const btnApk = document.getElementById("btnApk");
+    const aviso = document.getElementById("aviso");
+    btnApk.href = URL_APK;
+
+    btnApk.addEventListener("click", () => {
+      aviso.textContent = "Descargando Nova.apk... revisa la barra de notificaciones.";
+    });
+  </script>
+</body>
+</html>
